@@ -1,0 +1,16 @@
+{
+  "description": "A dark, tech-focused section with a code-editor aesthetic. A large 'Powered by' label sits above three glass containers for Node.js, MongoDB, and JavaScript. Each container features the official logo and a short description of how it scales the platform. A subtle 'Scanline' animation runs across the background to give it a 'Developer' vibe. This section uses a wide layout with mono-spaced typography for technical labels.",
+  "wordpress_providers": {
+    "contains_navmenu": false,
+    "contains_blog_posts": false,
+    "contains_form": false,
+    "contains_ecommerce_products": false,
+    "contains_ecommerce_categories": false,
+    "contains_ecommerce_tags": false
+  },
+  "components": [
+    "ui/card.tsx",
+    "ui/badge.tsx",
+    "ui/separator.tsx"
+  ]
+}

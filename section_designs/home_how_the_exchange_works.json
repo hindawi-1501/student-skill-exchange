@@ -1,0 +1,15 @@
+{
+  "description": "Three-column grid using Bento-style cards. Step 1: 'Identity' (Avatar illustration). Step 2: 'Discovery' (Search interface preview). Step 3: 'Growth' (Rising chart icon). Each card has a frosted glass effect and a large numeric watermark (01, 02, 03) in the background. Subtle hover lift effect on each card.",
+  "wordpress_providers": {
+    "contains_navmenu": false,
+    "contains_blog_posts": false,
+    "contains_form": false,
+    "contains_ecommerce_products": false,
+    "contains_ecommerce_categories": false,
+    "contains_ecommerce_tags": false
+  },
+  "components": [
+    "ui/card.tsx",
+    "ui/aspect-ratio.tsx"
+  ]
+}

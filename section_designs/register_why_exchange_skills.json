@@ -1,0 +1,15 @@
+{
+  "description": "A supportive informational section below the registration form. It uses three columns with large, colorful icons. Column 1: 'Master the Stack' (Icon: Code). Column 2: 'Build Your Network' (Icon: Users). Column 3: 'Earn Ratings' (Icon: Star). The text is light and encouraging. It uses a horizontal separator to divide it from the form area.",
+  "wordpress_providers": {
+    "contains_navmenu": false,
+    "contains_blog_posts": false,
+    "contains_form": false,
+    "contains_ecommerce_products": false,
+    "contains_ecommerce_categories": false,
+    "contains_ecommerce_tags": false
+  },
+  "components": [
+    "ui/card.tsx",
+    "ui/separator.tsx"
+  ]
+}

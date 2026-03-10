@@ -1,0 +1,18 @@
+{
+  "description": "A comprehensive mentor grid. Each card is a masterpiece of information hierarchy. Top: Student Avatar + Name + Rating. Middle: Skills listed as colorful badges. Bottom: Action area with two distinct buttons. A 'Phone' icon button (Cyan) that triggers a `tel:` link, and an 'Email' button. Clicking the phone number triggers a visual feedback ripple. The layout is a 4-column grid on desktop, 1-column on mobile. Includes a 'Filter' sidebar (Mobile: Drawer) to sort by rating or skill category.",
+  "wordpress_providers": {
+    "contains_navmenu": false,
+    "contains_blog_posts": false,
+    "contains_form": false,
+    "contains_ecommerce_products": false,
+    "contains_ecommerce_categories": false,
+    "contains_ecommerce_tags": false
+  },
+  "components": [
+    "ui/card.tsx",
+    "ui/button.tsx",
+    "ui/badge.tsx",
+    "ui/avatar.tsx",
+    "ui/drawer.tsx"
+  ]
+}

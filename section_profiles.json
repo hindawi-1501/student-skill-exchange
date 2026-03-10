@@ -1,0 +1,286 @@
+{
+  "src/pages/Home/sections/TheFutureBuiltToday.tsx": {
+    "hash": "c80b81ddc6f188904a02ef4d048c058f",
+    "profile": {
+      "component_name": "TheFutureBuiltToday",
+      "section_title": "The Future Built Today",
+      "main_heading_text": "SWAP SKILLS, GROW TOGETHER",
+      "section_type": "hero",
+      "blocks": [
+        "network_cluster",
+        "stats"
+      ],
+      "media": [
+        "icons"
+      ],
+      "buttons": [
+        "JOIN THE EXCHANGE",
+        "BROWSE MENTORS"
+      ],
+      "summary": "Hero section featuring a 3D network visualization, headline, CTA buttons, and key stats.",
+      "mode": "dark"
+    }
+  },
+  "src/pages/Home/sections/HowTheExchangeWorks.tsx": {
+    "hash": "29eb540546dd8ad1422fa4a858caa4be",
+    "profile": {
+      "component_name": "HowTheExchangeWorks",
+      "section_title": "How The Exchange Works",
+      "main_heading_text": "Simple Process",
+      "section_type": "features",
+      "blocks": [
+        "step_card"
+      ],
+      "media": [
+        "icons"
+      ],
+      "buttons": [
+        "Get Started Now"
+      ],
+      "summary": "Grid of three cards illustrating the three-step process to use the SkillSwap exchange.",
+      "mode": "dark"
+    }
+  },
+  "src/pages/Home/sections/FeaturedPeerMentors.tsx": {
+    "hash": "b90d1cc26d42816cbc246e0b07ace9a9",
+    "profile": {
+      "component_name": "FeaturedPeerMentors",
+      "section_title": "Featured Peer Mentors",
+      "main_heading_text": "Learn from the Best Peers on Campus",
+      "section_type": "team",
+      "blocks": [
+        "card"
+      ],
+      "media": [
+        "image_grid"
+      ],
+      "buttons": [
+        "View All Mentors",
+        "Quick View"
+      ],
+      "summary": "Grid of mentor cards showcasing top-rated peers.",
+      "mode": "light"
+    }
+  },
+  "src/pages/Home/sections/LearningStackSpotlight.tsx": {
+    "hash": "585e13dca4fca262aa37d2511f85069c",
+    "profile": {
+      "component_name": "LearningStackSpotlight",
+      "section_title": "Learning Stack Spotlight",
+      "main_heading_text": "Core Technologies",
+      "section_type": "features",
+      "blocks": [
+        "card"
+      ],
+      "media": [
+        "icons",
+        "logo_grid"
+      ],
+      "buttons": [],
+      "summary": "Grid of tech cards showcasing core technologies.",
+      "mode": "light"
+    }
+  },
+  "src/pages/Home/sections/SuccessStories.tsx": {
+    "hash": "a7997c4f50eeb76fa5a7aaa34ea05a79",
+    "profile": {
+      "component_name": "SuccessStories",
+      "section_title": "Success Stories",
+      "main_heading_text": "Success Stories",
+      "section_type": "testimonials",
+      "blocks": [
+        "testimonial_card"
+      ],
+      "media": [
+        "avatars"
+      ],
+      "buttons": [],
+      "summary": "Grid of testimonial cards showcasing student success stories.",
+      "mode": "light"
+    }
+  },
+  "src/pages/Home/sections/JoinTheEcosystem.tsx": {
+    "hash": "7c80eec5765b01aec2bcc592b4990942",
+    "profile": {
+      "component_name": "JoinTheEcosystem",
+      "section_title": "Join The Ecosystem",
+      "main_heading_text": "Ready to level up?",
+      "section_type": "form",
+      "blocks": [
+        "form"
+      ],
+      "media": [],
+      "buttons": [
+        "Register another student",
+        "Join SkillSwap"
+      ],
+      "summary": "Centered heading with a form inviting users to join the SkillSwap community.",
+      "mode": "dark"
+    }
+  },
+  "src/pages/SkillDirectory/sections/FindYourFuture.tsx": {
+    "hash": "c85ad0587a24a8bcc9450a6dd9ee4b30",
+    "profile": {
+      "component_name": "FindYourFuture",
+      "section_title": "Find Your Future",
+      "main_heading_text": "What do you want to learn today?",
+      "section_type": "hero",
+      "blocks": [
+        "form"
+      ],
+      "media": [],
+      "buttons": [
+        "Search"
+      ],
+      "summary": "Hero section with heading and search form to find mentors.",
+      "mode": "light"
+    }
+  },
+  "src/pages/SkillDirectory/sections/AvailableMentors.tsx": {
+    "hash": "5424f99b35b24b40e7b8675f1e299eb1",
+    "profile": {
+      "component_name": "AvailableMentors",
+      "section_title": "Available Mentors",
+      "main_heading_text": "Find Your Perfect Mentor",
+      "section_type": "team",
+      "blocks": [
+        "filter_panel",
+        "mentor_grid"
+      ],
+      "media": [
+        "avatars"
+      ],
+      "buttons": [
+        "All Skills",
+        "Development",
+        "Design",
+        "Business",
+        "Science",
+        "4.5+ Stars",
+        "4.0+ Stars",
+        "3.0+ Stars",
+        "Any Rating",
+        "Filters & Sort",
+        "Show 8 Mentors",
+        "Email Mentor",
+        "Clear all filters"
+      ],
+      "summary": "Grid of mentor cards with filters for categories and ratings",
+      "mode": "light"
+    }
+  },
+  "src/pages/Register/sections/StartYourJourney.tsx": {
+    "hash": "1bb6d1ed8a61f93046942b29c9977d34",
+    "profile": {
+      "component_name": "StartYourJourney",
+      "section_title": "Start Your Journey",
+      "main_heading_text": "Start Your Learning Journey",
+      "section_type": "form",
+      "blocks": [
+        "step_list",
+        "progress_bar",
+        "registration_form",
+        "secure_registration_card"
+      ],
+      "media": [
+        "icons"
+      ],
+      "buttons": [
+        "Back",
+        "Next Step",
+        "Create Account",
+        "Go to Dashboard",
+        "Log in"
+      ],
+      "summary": "Multi-step registration form with progress indicator and skill selection, guiding users through account creation, expertise input, and phone verification.",
+      "mode": "light"
+    }
+  },
+  "src/pages/Register/sections/WhyExchangeSkills.tsx": {
+    "hash": "56275497903b3a0c849398f42ae59549",
+    "profile": {
+      "component_name": "WhyExchangeSkills",
+      "section_title": "Why Exchange Skills",
+      "main_heading_text": "Master the Stack",
+      "section_type": "features",
+      "blocks": [
+        "card"
+      ],
+      "media": [
+        "icons"
+      ],
+      "buttons": [],
+      "summary": "Grid of feature cards highlighting benefits of skill exchange",
+      "mode": "dark"
+    }
+  },
+  "src/templates/SinglePostTemplate/sections/SinglePostTemplateSection.tsx": {
+    "hash": "3b84430b615ef17d5a4e648cbd5b4145",
+    "profile": {
+      "component_name": "SinglePostTemplateSection",
+      "section_title": "Single Post Template",
+      "main_heading_text": "Explore More Learning Guides",
+      "section_type": "blog_posts",
+      "blocks": [
+        "post_header",
+        "post_content",
+        "author_bio",
+        "related_posts_grid",
+        "post_card"
+      ],
+      "media": [
+        "image",
+        "avatars"
+      ],
+      "buttons": [
+        "Retry Connection",
+        "Go Home",
+        "Share Guide",
+        "View All Guides",
+        "Read Full Guide"
+      ],
+      "summary": "Single blog post page with featured image, content, author bio, and a grid of related posts.",
+      "mode": "light"
+    }
+  },
+  "src/reusable_sections/Header.tsx": {
+    "hash": "499da36f656dfedf3eabbbc587df38d6",
+    "profile": {
+      "component_name": "SkilltaskHeader",
+      "section_title": "Skilltask Header",
+      "main_heading_text": "SkillSwap",
+      "section_type": "nav_menu",
+      "blocks": [
+        "navigation_menu"
+      ],
+      "media": [
+        "logo"
+      ],
+      "buttons": [
+        "Sign In",
+        "Join SkillSwap"
+      ],
+      "summary": "Header with navigation menu, logo, sign in and join buttons, responsive mobile menu",
+      "mode": "light"
+    }
+  },
+  "src/reusable_sections/Footer.tsx": {
+    "hash": "ff57a3d28d0d990fa8583bede1340ae8",
+    "profile": {
+      "component_name": "Footer",
+      "section_title": "Footer",
+      "main_heading_text": "Explore",
+      "section_type": "footer",
+      "blocks": [
+        "newsletter_form",
+        "footer_menu_links"
+      ],
+      "media": [
+        "logo"
+      ],
+      "buttons": [],
+      "summary": "Footer with logo, navigation links, social icons, and newsletter form.",
+      "mode": "light"
+    }
+  }
+}

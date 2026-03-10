@@ -1,0 +1,16 @@
+{
+  "description": "A masonry grid of testimonials. Each card varies in height based on the quote length. The student's photo is a small Avatar in the corner. Quotes are in a large, italicized serif font to provide a visual break from the sans-serif UI. A subtle 'verified exchange' badge is attached to each card. Background features a very faint gradient blob that follows the mouse movement behind the cards.",
+  "wordpress_providers": {
+    "contains_navmenu": false,
+    "contains_blog_posts": false,
+    "contains_form": false,
+    "contains_ecommerce_products": false,
+    "contains_ecommerce_categories": false,
+    "contains_ecommerce_tags": false
+  },
+  "components": [
+    "ui/carousel.tsx",
+    "ui/card.tsx",
+    "ui/avatar.tsx"
+  ]
+}

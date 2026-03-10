@@ -1,0 +1,285 @@
+"use client";
+ 
+import React, { useEffect, useRef, useState } from "react";
+import * as d3 from "d3";
+import { ArrowRight, Cpu, Network, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/components/common/Link";
+ 
+ 
+const TechNodeCluster = () => {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+ 
+  useEffect(() => {
+    if (!svgRef.current || !containerRef.current) return;
+ 
+    const container = containerRef.current;
+    const width = container.clientWidth;
+    const height = container.clientHeight || 500;
+    const svg = d3.select(svgRef.current)
+      .attr("width", width)
+      .attr("height", height)
+      .style("overflow", "visible");
+ 
+    
+    svg.selectAll("*").remove();
+ 
+    
+    const nodeCount = 40;
+    const connectionDistance = 120;
+    const rotationSpeed = 0.002;
+ 
+    
+    const nodes = d3.range(nodeCount).map((i) => ({
+      id: i,
+      x: (Math.random() - 0.5) * width * 0.6,
+      y: (Math.random() - 0.5) * height * 0.6,
+      z: (Math.random() - 0.5) * width * 0.6,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      vz: (Math.random() - 0.5) * 0.5,
+      group: Math.floor(Math.random() * 3), 
+    }));
+ 
+    const g = svg.append("g").attr("transform", `translate(${width / 2},${height / 2})`);
+ 
+    
+    
+    const getColor = (group: number) => {
+      if (group === 0) return "var(--color-primary)";
+      if (group === 1) return "var(--color-secondary)";
+      return "var(--color-accent-foreground)";
+    };
+ 
+    let angleY = 0;
+    let angleX = 0;
+ 
+    
+    const timer = d3.timer(() => {
+      angleY += rotationSpeed;
+      angleX += rotationSpeed * 0.5;
+ 
+      
+      const projectedNodes = nodes.map((node) => {
+        
+        let x1 = node.x * Math.cos(angleY) - node.z * Math.sin(angleY);
+        let z1 = node.z * Math.cos(angleY) + node.x * Math.sin(angleY);
+ 
+        
+        let y1 = node.y * Math.cos(angleX) - z1 * Math.sin(angleX);
+        let z2 = z1 * Math.cos(angleX) + node.y * Math.sin(angleX);
+ 
+        
+        const scale = 800 / (800 - z2);
+        const x2 = x1 * scale;
+        const y2 = y1 * scale;
+ 
+        return {
+          ...node,
+          px: x2,
+          py: y2,
+          scale: scale,
+          opacity: Math.max(0.1, Math.min(1, (z2 + 200) / 400)), 
+        };
+      });
+ 
+      
+      
+      const links: { source: typeof projectedNodes[0]; target: typeof projectedNodes[0]; dist: number }[] = [];
+      
+      for (let i = 0; i < projectedNodes.length; i++) {
+        for (let j = i + 1; j < projectedNodes.length; j++) {
+          const a = projectedNodes[i];
+          const b = projectedNodes[j];
+          
+          
+          const dx = a.px - b.px;
+          const dy = a.py - b.py;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+ 
+          if (dist < connectionDistance) {
+            links.push({ source: a, target: b, dist });
+          }
+        }
+      }
+ 
+      
+      const linkSelection = g.selectAll("line").data(links);
+      linkSelection.enter().append("line")
+        .merge(linkSelection as any)
+        .attr("x1", (d) => d.source.px)
+        .attr("y1", (d) => d.source.py)
+        .attr("x2", (d) => d.target.px)
+        .attr("y2", (d) => d.target.py)
+        .attr("stroke", "var(--color-border)")
+        .attr("stroke-width", 1)
+        .attr("stroke-opacity", (d) => (1 - d.dist / connectionDistance) * 0.5);
+      linkSelection.exit().remove();
+ 
+      
+      const nodeSelection = g.selectAll("circle").data(projectedNodes);
+      nodeSelection.enter().append("circle")
+        .merge(nodeSelection as any)
+        .attr("cx", (d) => d.px)
+        .attr("cy", (d) => d.py)
+        .attr("r", (d) => 4 * d.scale)
+        .attr("fill", (d) => getColor(d.group))
+        .attr("opacity", (d) => d.opacity)
+        .style("filter", (d) => d.group === 0 ? "drop-shadow(0 0 4px var(--color-primary))" : "none");
+      nodeSelection.exit().remove();
+    });
+ 
+    return () => {
+      timer.stop();
+    };
+  }, []);
+ 
+  return (
+    <div data-section-id="35618" ref={containerRef} className="w-full h-[400px] md:h-[600px] relative flex items-center justify-center overflow-hidden">
+      <svg ref={svgRef} className="absolute inset-0 pointer-events-none" />
+      {}
+      <div className="absolute bottom-4 right-4 text-xs font-mono text-muted-foreground/50 pointer-events-none uppercase">
+        NETWORK.MAPPING_ACTIVE
+      </div>
+    </div>
+  );
+};
+ 
+ 
+export default function TheFutureBuiltToday() {
+  return (
+    <section 
+      id="swap-skills-grow-together" 
+      className="dark bg-background text-foreground relative w-full min-h-[90vh] flex items-center overflow-hidden py-12 md:py-24"
+    >
+      {}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div 
+          className="absolute inset-0 opacity-[0.05]" 
+          style={{
+            backgroundImage: `linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px',
+            maskImage: 'radial-gradient(circle at center, black 40%, transparent 100%)'
+          }}
+        />
+        {}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-secondary/20 rounded-full blur-[100px] animate-pulse delay-1000" />
+      </div>
+ 
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          {}
+          <div className="flex flex-col space-y-8 max-w-2xl">
+            {}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 w-fit">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+              </span>
+              <span className="text-xs font-mono text-primary tracking-widest uppercase">
+                Community Live
+              </span>
+            </div>
+ 
+            {}
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tighter leading-[1.1] uppercase">
+              SWAP <br />
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                SKILLS
+              </span>
+              , <br />
+              GROW TOGETHER
+            </h1>
+ 
+            {}
+            <div className="font-mono text-sm md:text-base text-muted-foreground space-y-4 border-l-2 border-primary/40 pl-6">
+              <p>
+                {`> INITIALIZING PROTOCOL: SKILLSWAP_V1.0`}
+              </p>
+              <p>
+                {`> MAPPING PEER-TO-PEER KNOWLEDGE NODES...`}
+              </p>
+              <p className="text-foreground/90 font-sans tracking-normal">
+                Connect with fellow students to exchange expertise. From code to creative design, 
+                our platform empowers you to teach what you love and learn what you need,
+                building a smarter campus ecosystem together.
+              </p>
+            </div>
+ 
+            {}
+            <div className="flex flex-wrap gap-4 pt-4">
+              <Button 
+                asChild 
+                size="lg" 
+                className="group relative overflow-hidden bg-primary hover:bg-primary/90 text-primary-foreground border-0 rounded-none skew-x-[-12deg] px-10 shadow-[0_0_20px_rgba(var(--color-primary),0.3)]"
+              >
+                <Link to="/RegisterPage">
+                  <span className="skew-x-[12deg] inline-flex items-center gap-2 font-bold tracking-wider uppercase">
+                    JOIN THE EXCHANGE
+                    <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </Button>
+ 
+              <Button 
+                asChild 
+                variant="outline" 
+                size="lg"
+                className="group rounded-none border-border/60 hover:bg-accent/10 hover:text-accent-foreground skew-x-[-12deg] px-10"
+              >
+                <Link to="/SkillDirectoryPage">
+                  <span className="skew-x-[12deg] inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase">
+                    BROWSE_MENTORS
+                    <Network className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" />
+                  </span>
+                </Link>
+              </Button>
+            </div>
+ 
+            {}
+            <div className="grid grid-cols-3 gap-4 pt-8 border-t border-border/20">
+              {[
+                { label: "MENTORS", value: "1.2K+" },
+                { label: "SKILLS", value: "85+" },
+                { label: "SESSIONS", value: "4.5K" },
+              ].map((stat, i) => (
+                <div key={i} data-index={i} className="flex flex-col">
+                  <span className="text-3xl font-bold font-sans text-foreground tracking-tighter">{stat.value}</span>
+                  <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+ 
+          {}
+          <div className="relative w-full h-full min-h-[400px] flex items-center justify-center perspective-1000">
+            {}
+            <div className="absolute top-0 left-0 w-10 h-10 border-t-2 border-l-2 border-primary/40" />
+            <div className="absolute top-0 right-0 w-10 h-10 border-t-2 border-r-2 border-primary/40" />
+            <div className="absolute bottom-0 left-0 w-10 h-10 border-b-2 border-l-2 border-primary/40" />
+            <div className="absolute bottom-0 right-0 w-10 h-10 border-b-2 border-r-2 border-primary/40" />
+            
+            {}
+            <TechNodeCluster />
+ 
+            {}
+            <div className="absolute top-4 right-4 flex flex-col gap-2 items-end">
+               <div className="flex items-center gap-2 text-[10px] font-mono text-primary bg-primary/15 px-2 py-1 rounded border border-primary/20 backdrop-blur-sm">
+                 <Zap className="w-3 h-3" />
+                 LIVE_NETWORK
+               </div>
+               <div className="flex items-center gap-2 text-[10px] font-mono text-muted-foreground/80">
+                 <Cpu className="w-3 h-3" />
+                 LATENCY: 14ms
+               </div>
+            </div>
+          </div>
+ 
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,16 @@
+{
+  "description": "A responsive grid of high-end mentor profiles. Each card uses an Aspect Ratio container for the student's profile photo (top half) and content (bottom half). The content includes the student's name in bold, a prominent Badge for their primary skill, and a star-rating row. Hovering on a card reveals a 'Quick View' button. Spacing is tight (gap-6) to emphasize a dense, active marketplace feel.",
+  "wordpress_providers": {
+    "contains_navmenu": false,
+    "contains_blog_posts": false,
+    "contains_form": false,
+    "contains_ecommerce_products": false,
+    "contains_ecommerce_categories": false,
+    "contains_ecommerce_tags": false
+  },
+  "components": [
+    "ui/card.tsx",
+    "ui/badge.tsx",
+    "ui/avatar.tsx"
+  ]
+}

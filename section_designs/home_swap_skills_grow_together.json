@@ -1,0 +1,15 @@
+{
+  "description": "A split-screen masterpiece. The left side features a massive H1 headline with 'Swap Skills' in a gradient text effect (Indigo to Cyan). Below it, a sub-headline emphasizes 'By Students, For Students' in muted gray. The right side contains a 3D-effect floating composition: a high-quality image of diverse students collaborating, surrounded by floating 'Skill Badges' (JS, Figma, Python) that have a slow floating animation. Primary CTA 'Join the Exchange' is a large, glowing button next to a secondary 'Browse Mentors' ghost button.",
+  "wordpress_providers": {
+    "contains_navmenu": false,
+    "contains_blog_posts": false,
+    "contains_form": false,
+    "contains_ecommerce_products": false,
+    "contains_ecommerce_categories": false,
+    "contains_ecommerce_tags": false
+  },
+  "components": [
+    "ui/button.tsx",
+    "ui/badge.tsx"
+  ]
+}

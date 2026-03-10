@@ -1,0 +1,18 @@
+{
+  "description": "A clean, focused multi-step registration interface. Left side (40%): A dark panel with a progress stepper (1. Account, 2. Skills, 3. Contact). Right side (60%): The active form fields. Inputs use a modern 'Floating Label' style. The 'Skills' step uses a multi-select tag system where students can type and add skills. The final 'Contact' step prominently features the phone number input with a verification layout. The background is a clean, neutral dark gray to minimize distraction.",
+  "wordpress_providers": {
+    "contains_navmenu": false,
+    "contains_blog_posts": false,
+    "contains_form": true,
+    "contains_ecommerce_products": false,
+    "contains_ecommerce_categories": false,
+    "contains_ecommerce_tags": false
+  },
+  "components": [
+    "ui/form.tsx",
+    "ui/input.tsx",
+    "ui/button.tsx",
+    "ui/progress.tsx",
+    "ui/badge.tsx"
+  ]
+}
